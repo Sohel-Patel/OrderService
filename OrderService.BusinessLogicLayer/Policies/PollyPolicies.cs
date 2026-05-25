@@ -67,7 +67,7 @@ namespace OrderService.BusinessLogicLayer.Policies
                 {
                     _logger.LogInformation($"Fallack triggered: The Request failed, returning dummy data.");
                     ProductDTO product = new ProductDTO(ProductId:Guid.Empty,ProductName: "Temporarily Unavailale (fallback)",Category:"Temporarily Unavailable (fallback)",UnitPrice:0,QuantityInStock:0);
-                    HttpResponseMessage response = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+                    HttpResponseMessage response = new HttpResponseMessage(System.Net.HttpStatusCode.ServiceUnavailable)
                     {
                         Content = new StringContent(JsonSerializer.Serialize(product),Encoding.UTF8,"application/json")
                     };
