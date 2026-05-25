@@ -49,7 +49,7 @@ namespace OrderService.BusinessLogicLayer.Policies
         public IAsyncPolicy<HttpResponseMessage> GetCombinedPolicy()
         {
             var retryPolicy = _pollyPolicies.GetRetryPolicy(3);
-            var circuitPolicy = _pollyPolicies.GetCircuitBreakerPolicy(3,TimeSpan.FromMinutes(0.5));
+            var circuitPolicy = _pollyPolicies.GetCircuitBreakerPolicy(3,TimeSpan.FromSeconds(2));
             var timeoutPolicy = _pollyPolicies.GetTimeoutPolicy(TimeSpan.FromMilliseconds(1500));
 
             AsyncPolicyWrap<HttpResponseMessage> combinedPolicy = Policy.WrapAsync(retryPolicy,circuitPolicy,timeoutPolicy);

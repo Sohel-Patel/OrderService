@@ -20,6 +20,12 @@ namespace OrderService.BusinessLogicLayer
             services.AddTransient<IUsersMicroservicePolicies,UsersMicroservicePolicies>();
             services.AddTransient<IProductsMicroservicePolicies,ProductsMicroservicePolicies>();
             services.AddTransient<IPollyPolicies,PollyPolicies>();
+
+            //redis connection
+            services.AddStackExchangeRedisCache(options =>
+            {
+                options.Configuration = $"{Environment.GetEnvironmentVariable("REDIS_HOST")}:{Environment.GetEnvironmentVariable("REDIS_PORT")}";
+            });
             return services;
         }
     }
