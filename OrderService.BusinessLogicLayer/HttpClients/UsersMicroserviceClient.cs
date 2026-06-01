@@ -33,7 +33,7 @@ namespace OrderService.BusinessLogicLayer.HttpClients
                         return userFromCache;
                 }
                 
-                HttpResponseMessage response = await _httpClient.GetAsync($"/api/Users/{userID}");
+                HttpResponseMessage response = await _httpClient.GetAsync($"/gateway/Users/{userID}");
                 if (!response.IsSuccessStatusCode)
                 {
                     if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
