@@ -63,7 +63,7 @@ namespace OrderService.Api.Controllers
         }
 
         //DELETE: /api/orders/{orderID}
-        [HttpDelete("/{orderID}")]
+        [HttpDelete("{orderID}")]
         public async Task<IActionResult> DeleteOrder([FromRoute]Guid orderID)
         {
             bool result = await _ordersService.DeleteOrder(orderID);

@@ -33,7 +33,7 @@ namespace OrderService.BusinessLogicLayer.HttpClients
                         return productFromCache;
                 }
 
-                HttpResponseMessage response = await _httpClient.GetAsync($"/api/Products/search/product-id/{productID}");
+                HttpResponseMessage response = await _httpClient.GetAsync($"/gateway/Products/search/product-id/{productID}");
                 if (!response.IsSuccessStatusCode)
                 {
                     if (response.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable)
